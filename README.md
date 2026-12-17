@@ -1,70 +1,58 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Météo de dix villes américaines : variabilité, écart à la normale et jours de pluie
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+**Équipe :** Judicha Mamiharilala · Statistiques exploratoires · 16 et 17 décembre 2026
 
-# Titre de votre projet
-
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
-
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+**Jeu de données :** `meteo_usa` ([fiche](catalogue/meteo_usa/FICHE.md))
 
 ## Question
 
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+De juillet 2014 à juin 2015, dix grandes villes américaines n’ont pas du tout connu la même météo. On cherche à comprendre ce qui la fait varier : la ville, la saison, ou les deux.
+
+1. La température selon la ville : la ville influence-t-elle le niveau et la variabilité de la température quotidienne ?
+2. L’écart à la normale : l’écart à la normale dépend-il de la saison, et ce lien est-il le même dans l’Ouest et dans le reste du pays ?
+3. Les jours de pluie : la fréquence des jours de pluie est-elle liée à la ville et à la saison ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Relevés quotidiens publiés par FiveThirtyEight (dépôt `us-weather-history`, à partir de Weather Underground), sous licence CC BY 4.0. Une ligne correspond à une ville et un jour : température moyenne, minimale et maximale, précipitations, normales et records du jour. Le fichier compte 3 650 lignes (10 villes × 365 jours) ; aucune n’a été retirée à la préparation (pas de doublon, pas de valeur impossible, 2 valeurs manquantes dans des colonnes non utilisées). Les unités ont été converties en °C et en mm.
 
-## Reproduire l'analyse
+## Reproduire l’analyse
 
 ```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
+git clone https://github.com/Judicha502/stats-exploratoires-mamiharilala.git
+cd stats-exploratoires-mamiharilala
 pip install -r requirements.txt
 jupyter lab notebooks/analyse.ipynb
 ```
 
-Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
+Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*. Le notebook lit `catalogue/meteo_usa/donnees.csv` par un chemin relatif et enregistre ses figures dans `figures/`.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+1. **La ville change surtout la variabilité de la température.** L’écart-type de la température moyenne quotidienne va de 3,8 °C à Los Angeles à 11,3 °C à Chicago, soit 3 fois plus. Les villes côtières de l’Ouest sont stables, les villes continentales du Nord-Est et du Midwest très variables. La ville explique 23 % de la variation de la température (η²).
+2. **L’hiver 2014-2015 a été chaud à l’Ouest et froid à l’Est.** Sur les dix villes réunies, la saison n’explique que 1,3 % de l’écart à la normale (η²). L’effet est significatif, mais avec une marge plus faible qu’annoncé par l’ANOVA (p ≈ 0,006 par une permutation par semaines, qui respecte l’autocorrélation des jours). Cette moyenne cache deux mouvements opposés : en hiver, +2,2 °C par rapport à la normale dans l’Ouest et −1,0 °C dans le Centre et l’Est ; l’interaction saison × façade est significative.
+3. **Deux villes sèches font la liaison entre ville et pluie.** Il pleut (au moins 1 mm) 5,2 % des jours à Los Angeles et 6,6 % à Phoenix, contre 21,6 % à 29,3 % dans les huit autres villes (khi-deux p ≈ 7 × 10⁻²⁹, V de Cramér = 0,21). La saison n’a pas de liaison démontrée avec la pluie sur l’ensemble des villes (p = 0,33).
 
-1. 
-2. 
-3. 
+![Écart moyen à la normale selon la saison, dans chaque façade](figures/4_5_saison_facade.png)
 
-![Titre de la figure](figures/nom_de_la_figure.png)
-
-*Lecture de la figure.*
+*Lecture :* dans l’Ouest (Los Angeles, Phoenix, Seattle), toutes les saisons sont au-dessus de la normale, et l’hiver l’est le plus (+2,2 °C). Dans le Centre et l’Est, l’hiver est au contraire la saison la plus froide par rapport à la normale (−1,0 °C). L’écart entre les deux zones atteint 3,2 °C en hiver.
 
 ## Limites
 
-- 
-- 
+- Les jours d’une même ville se suivent et se ressemblent (autocorrélation d’ordre 1 de 0,72 pour l’écart à la normale) : les 3 650 jours valent environ 600 observations indépendantes, et les p-valeurs classiques sont trop optimistes. Les tailles d’effet et la permutation par semaines sont les résultats les plus solides.
+- Une seule année, dix villes choisies par le producteur et une station par ville : les résultats décrivent cette année et ces stations, pas le climat moyen de ces villes ni les villes américaines en général.
+- Les liaisons observées ne sont pas des causes : la ville résume la latitude, l’océan et l’altitude, absents du fichier.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+Projet individuel : présentation, préparation, analyses, tests, rédaction du notebook et du README.
 
-## Usage de l'IA
+## Usage de l’IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+J'ai utilisé Claude Code dans VS Code pour générer le code des cellules (pandas, scipy, statsmodels) et pour vérifier que le notebook tourne sans erreur.
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- Données : FiveThirtyEight. *What 12 Months Of Record-Setting Temperatures Looks Like Across The U.S.*, données `us-weather-history`. https://github.com/fivethirtyeight/data. Licence CC BY 4.0.
+- Méthodes : supports du cours *Statistiques exploratoires* (séances 1 et 2). Seuil de 1 mm pour un jour de pluie : convention de Météo-France.
+- Code : squelettes du modèle de notebook du cours ; documentation de `scipy.stats` et de `statsmodels` (`anova_oneway` pour l’ANOVA de Welch, partie 5.1).
