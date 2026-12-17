@@ -50,7 +50,7 @@ Projet individuel : présentation, préparation, analyses, tests, rédaction du 
 
 ## Usage de l’IA
 
-J'ai utilisé Claude Code dans VS Code pour générer le code des cellules (pandas, scipy, statsmodels) et pour vérifier que le notebook tourne sans erreur.
+Claude Code a été utilisé pour générer le code des cellules (pandas, scipy, statsmodels), pour vérifier que le notebook tourne sans erreur et pour vérifier les incohérences.
 
 ## Sources
 
