@@ -14,7 +14,8 @@ De juillet 2014 à juin 2015, dix grandes villes américaines n’ont pas du tou
 
 ## Jeu de données
 
-Relevés quotidiens publiés par FiveThirtyEight (dépôt `us-weather-history`, à partir de Weather Underground), sous licence CC BY 4.0. Une ligne correspond à une ville et un jour : température moyenne, minimale et maximale, précipitations, normales et records du jour. Le fichier compte 3 650 lignes (10 villes × 365 jours) ; aucune n’a été retirée à la préparation (pas de doublon, pas de valeur impossible, 2 valeurs manquantes dans des colonnes non utilisées). Les unités ont été converties en °C et en mm.
+Relevés quotidiens publiés par FiveThirtyEight.
+Une ligne correspond à une ville et un jour : température moyenne, minimale et maximale, précipitations, normales et records du jour. Le fichier compte 3 650 lignes (10 villes × 365 jours) ; aucune n’a été retirée à la préparation (pas de doublon, pas de valeur impossible, 2 valeurs manquantes dans des colonnes non utilisées). Les unités ont été converties en °C et en mm.
 
 ## Reproduire l’analyse
 
