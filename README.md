@@ -17,6 +17,21 @@ De juillet 2014 à juin 2015, dix grandes villes américaines n’ont pas du tou
 Relevés quotidiens publiés par FiveThirtyEight.
 Une ligne correspond à une ville et un jour : température moyenne, minimale et maximale, précipitations, normales et records du jour. Le fichier compte 3 650 lignes (10 villes × 365 jours) ; aucune n’a été retirée à la préparation (pas de doublon, pas de valeur impossible, 2 valeurs manquantes dans des colonnes non utilisées). Les unités ont été converties en °C et en mm.
 
+## Structure du dépôt
+
+```
+stats-exploratoires-mamiharilala/
+├── catalogue/            jeux de données du cours (celui utilisé : catalogue/meteo_usa/)
+│   └── meteo_usa/
+│       ├── donnees.csv   relevés quotidiens, 3 650 lignes
+│       └── FICHE.md      description du jeu et des variables
+├── notebooks/
+│   └── analyse.ipynb     l’analyse complète, parties 0 à 6
+├── figures/              graphiques enregistrés par le notebook et repris dans ce README
+├── requirements.txt      bibliothèques Python nécessaires
+└── README.md
+```
+
 ## Reproduire l’analyse
 
 ```bash
